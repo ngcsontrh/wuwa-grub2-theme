@@ -92,7 +92,13 @@ install() {
     prompt -i "\n Installing Wuthering-${theme} ${screen} ..."
 
     # Don't preserve ownership because the owner will be root, and that causes the script to crash if it is ran from terminal by sudo
-    cp -a --no-preserve=ownership "${REO_DIR}/common/"*.pf2 "${THEME_DIR}"
+    if [[ "${screen}" == '1080p' ]]; then
+      cp -a --no-preserve=ownership "${REO_DIR}/common/terminus-14.pf2" "${REO_DIR}/common/unifont-16.pf2" "${THEME_DIR}"
+    elif [[ "${screen}" == '2k' ]]; then
+      cp -a --no-preserve=ownership "${REO_DIR}/common/terminus-18.pf2" "${REO_DIR}/common/unifont-24.pf2" "${THEME_DIR}"
+    elif [[ "${screen}" == '4k' ]]; then
+      cp -a --no-preserve=ownership "${REO_DIR}/common/terminus-18.pf2" "${REO_DIR}/common/unifont-32.pf2" "${THEME_DIR}"
+    fi
     cp -a --no-preserve=ownership "${REO_DIR}/config/theme-${screen}.txt" "${THEME_DIR}/theme.txt"
     cp -a --no-preserve=ownership "${REO_DIR}/backgrounds/background-${theme}.jpg" "${THEME_DIR}/background.jpg"
     cp -a --no-preserve=ownership "${REO_DIR}/assets/assets-icons/icons-${screen}" "${THEME_DIR}/icons"
