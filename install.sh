@@ -13,7 +13,7 @@ GRUB_DIR="/usr/share/grub/themes"
 REO_DIR="$(cd $(dirname $0) && pwd)"
 
 SCREEN_VARIANTS=('1080p' '2k' '4k')
-THEME_VARIANTS=('changli' 'jinxi' 'jiyan' 'yinlin' 'anke' 'weilinai' 'kakaluo' 'jianxin')
+THEME_VARIANTS=('changli' 'jinhsi' 'jiyan' 'yinlin' 'encore' 'verina' 'calcharo' 'jianxin')
 
 screens=()
 themes=()
@@ -65,9 +65,9 @@ cat << EOF
 Usage: $0 [OPTION]...
 
 OPTIONS:
-  -t, --theme     Background theme variant(s) [changli|jinxi|jiyan|yinlin|anke|weilinai|kakaluo|jianxin] (default is changli)
+  -t, --theme     Background theme variant(s) [changli|jinhsi|jiyan|yinlin|encore|verina|calcharo|jianxin] (default is changli)
   -s, --screen    Screen display variant(s)   [1080p|2k|4k] (default is 1080p)
-  -r, --remove    Remove/Uninstall theme      [changli|jinxi|jiyan|yinlin|anke|weilinai|kakaluo|jianxin] (must add theme name option, default is changli)
+  -r, --remove    Remove/Uninstall theme      [changli|jinhsi|jiyan|yinlin|encore|verina|calcharo|jianxin] (must add theme name option, default is changli)
   -b, --boot      Install theme into '/boot/grub' or '/boot/grub2'
   -h, --help      Show this help
 
@@ -260,21 +260,21 @@ run_dialog() {
     tui=$(dialog --backtitle ${Project_Name} \
     --radiolist "Choose your Grub theme background picture : " 15 40 5 \
       1 "Changli Theme" on  \
-      2 "Jinxi Theme" off \
+      2 "Jinhsi Theme" off \
       3 "Jiyan Theme" off  \
       4 "Yinlin Theme" off  \
-      5 "Anke Theme" off \
-      6 "Weilinai Theme" off  \
-      7 "Kakaluo Theme" off  \
+      5 "Encore Theme" off \
+      6 "Verina Theme" off  \
+      7 "Calcharo Theme" off  \
       8 "Jianxin Theme" off --output-fd 1 )
       case "$tui" in
         1) theme="changli"    ;;
-        2) theme="jinxi"      ;;
+        2) theme="jinhsi"     ;;
         3) theme="jiyan"      ;;
         4) theme="yinlin"     ;;
-        5) theme="anke"       ;;
-        6) theme="weilinai"   ;;
-        7) theme="kakaluo"    ;;
+        5) theme="encore"     ;;
+        6) theme="verina"     ;;
+        7) theme="calcharo"   ;;
         8) theme="jianxin"    ;;
         *) operation_canceled ;;
      esac
@@ -470,7 +470,7 @@ while [[ $# -gt 0 ]]; do
             themes+=("${THEME_VARIANTS[0]}")
             shift
             ;;
-          jinxi)
+          jinhsi)
             themes+=("${THEME_VARIANTS[1]}")
             shift
             ;;
@@ -482,15 +482,15 @@ while [[ $# -gt 0 ]]; do
             themes+=("${THEME_VARIANTS[3]}")
             shift
             ;;
-          anke)
+          encore)
             themes+=("${THEME_VARIANTS[4]}")
             shift
             ;;
-          weilinai)
+          verina)
             themes+=("${THEME_VARIANTS[5]}")
             shift
             ;;
-          kakaluo)
+          calcharo)
             themes+=("${THEME_VARIANTS[6]}")
             shift
             ;;
@@ -526,7 +526,7 @@ while [[ $# -gt 0 ]]; do
             themes+=("${THEME_VARIANTS[0]}")
             shift
             ;;
-          jinxi)
+          jinhsi)
             themes+=("${THEME_VARIANTS[1]}")
             shift
             ;;
@@ -538,15 +538,15 @@ while [[ $# -gt 0 ]]; do
             themes+=("${THEME_VARIANTS[3]}")
             shift
             ;;
-          anke)
+          encore)
             themes+=("${THEME_VARIANTS[4]}")
             shift
             ;;
-          weilinai)
+          verina)
             themes+=("${THEME_VARIANTS[5]}")
             shift
             ;;
-          kakaluo)
+          calcharo)
             themes+=("${THEME_VARIANTS[6]}")
             shift
             ;;
