@@ -10,7 +10,7 @@ THEME_NAME=Wuthering
 REO_DIR="$(cd $(dirname $0) && pwd)"
 
 SCREEN_VARIANTS=('1080p' '2k' '4k')
-THEME_VARIANTS=('changli' 'jinhsi' 'jiyan' 'yinlin' 'encore' 'verina' 'calcharo' 'jianxin')
+THEME_VARIANTS=('changli' 'jinhsi' 'jiyan' 'yinlin' 'encore' 'verina' 'calcharo' 'jianxin' 'shorekeeper')
 
 screens=()
 themes=()
@@ -62,7 +62,7 @@ cat << EOF
 Usage: $0 [OPTION]...
 
 OPTIONS:
-  -t, --theme     Background theme variant(s) [changli|jinhsi|jiyan|yinlin|encore|verina|calcharo|jianxin] (default is changli)
+  -t, --theme     Background theme variant(s) [changli|jinhsi|jiyan|yinlin|encore|verina|calcharo|jianxin|shorekeeper] (default is changli)
   -s, --screen    Screen display variant(s) [1080p|2k|4k] (default is 1080p)
 
   -h, --help      Show this help
@@ -147,6 +147,10 @@ while [[ $# -gt 0 ]]; do
             ;;
           jianxin)
             themes+=("${THEME_VARIANTS[7]}")
+            shift
+            ;;
+          shorekeeper)
+            themes+=("${THEME_VARIANTS[8]}")
             shift
             ;;
           -*)

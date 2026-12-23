@@ -5,9 +5,9 @@
 Usage:  `sudo ./install.sh [OPTIONS...]`
 
 ```
-  -t, --theme     Background theme variant(s) [changli|jinhsi|jiyan|yinlin|encore|verina|calcharo|jianxin] (default is changli)
+  -t, --theme     Background theme variant(s) [changli|jinhsi|jiyan|yinlin|encore|verina|calcharo|jianxin|shorekeeper] (default is changli)
   -s, --screen    Screen display variant(s)   [1080p|2k|4k] (default is 1080p)
-  -r, --remove    Remove/Uninstall theme      [changli|jinhsi|jiyan|yinlin|encore|verina|calcharo|jianxin] (must add theme name option, default is changli)
+  -r, --remove    Remove/Uninstall theme      [changli|jinhsi|jiyan|yinlin|encore|verina|calcharo|jianxin|shorekeeper] (must add theme name option, default is changli)
   -b, --boot      install theme into '/boot/grub' or '/boot/grub2'
   -h, --help      Show this help
 ```

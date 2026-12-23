@@ -13,7 +13,7 @@ GRUB_DIR="/usr/share/grub/themes"
 REO_DIR="$(cd $(dirname $0) && pwd)"
 
 SCREEN_VARIANTS=('1080p' '2k' '4k')
-THEME_VARIANTS=('changli' 'jinhsi' 'jiyan' 'yinlin' 'encore' 'verina' 'calcharo' 'jianxin')
+THEME_VARIANTS=('changli' 'jinhsi' 'jiyan' 'yinlin' 'encore' 'verina' 'calcharo' 'jianxin' 'shorekeeper')
 
 screens=()
 themes=()
@@ -65,9 +65,9 @@ cat << EOF
 Usage: $0 [OPTION]...
 
 OPTIONS:
-  -t, --theme     Background theme variant(s) [changli|jinhsi|jiyan|yinlin|encore|verina|calcharo|jianxin] (default is changli)
+  -t, --theme     Background theme variant(s) [changli|jinhsi|jiyan|yinlin|encore|verina|calcharo|jianxin|shorekeeper] (default is changli)
   -s, --screen    Screen display variant(s)   [1080p|2k|4k] (default is 1080p)
-  -r, --remove    Remove/Uninstall theme      [changli|jinhsi|jiyan|yinlin|encore|verina|calcharo|jianxin] (must add theme name option, default is changli)
+  -r, --remove    Remove/Uninstall theme      [changli|jinhsi|jiyan|yinlin|encore|verina|calcharo|jianxin|shorekeeper] (must add theme name option, default is changli)
   -b, --boot      Install theme into '/boot/grub' or '/boot/grub2'
   -h, --help      Show this help
 
@@ -258,7 +258,7 @@ run_dialog() {
     fi
 
     tui=$(dialog --backtitle ${Project_Name} \
-    --radiolist "Choose your Grub theme background picture : " 15 40 5 \
+    --radiolist "Choose your Grub theme background picture : " 18 45 9 \
       1 "Changli Theme" on  \
       2 "Jinhsi Theme" off \
       3 "Jiyan Theme" off  \
@@ -266,7 +266,8 @@ run_dialog() {
       5 "Encore Theme" off \
       6 "Verina Theme" off  \
       7 "Calcharo Theme" off  \
-      8 "Jianxin Theme" off --output-fd 1 )
+      8 "Jianxin Theme" off \
+      9 "Shorekeeper Theme" off --output-fd 1 )
       case "$tui" in
         1) theme="changli"    ;;
         2) theme="jinhsi"     ;;
@@ -276,6 +277,7 @@ run_dialog() {
         6) theme="verina"     ;;
         7) theme="calcharo"   ;;
         8) theme="jianxin"    ;;
+        9) theme="shorekeeper" ;;
         *) operation_canceled ;;
      esac
 
@@ -498,6 +500,10 @@ while [[ $# -gt 0 ]]; do
             themes+=("${THEME_VARIANTS[7]}")
             shift
             ;;
+          shorekeeper)
+            themes+=("${THEME_VARIANTS[8]}")
+            shift
+            ;;
           -*)
             break
             ;;
@@ -552,6 +558,10 @@ while [[ $# -gt 0 ]]; do
             ;;
           jianxin)
             themes+=("${THEME_VARIANTS[7]}")
+            shift
+            ;;
+          shorekeeper)
+            themes+=("${THEME_VARIANTS[8]}")
             shift
             ;;
           -*)
