@@ -21,8 +21,8 @@ A Wuthering Waves-themed GRUB2 bootloader theme pack with 9 character variants a
 1. Clone the repository:
 
 ```sh
-git clone https://github.com/ngcsontrh/wuwa-grub2-theme-new.git
-cd wuwa-grub2-theme-new
+git clone https://github.com/ngcsontrh/wuwa-grub2-theme.git
+cd wuwa-grub2-theme
 ```
 
 2. Run the installer:
