@@ -3,6 +3,36 @@
 # Exit Immediately if a command fails
 set -o errexit
 
+readonly REPO_TARBALL_URL="https://github.com/ngcsontrh/wuwa-grub2-theme/archive/refs/heads/main.tar.gz"
+
+# Bootstrap when executed remotely (e.g. via curl | sudo bash)
+SCRIPT_DIR=""
+if [[ -n "${BASH_SOURCE[0]:-}" && -f "${BASH_SOURCE[0]}" ]]; then
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+fi
+
+if [[ -z "${WUWA_BOOTSTRAPPED:-}" ]] && [[ -z "${SCRIPT_DIR}" || ! -d "${SCRIPT_DIR}/common" || ! -d "${SCRIPT_DIR}/assets" ]]; then
+  for cmd in curl tar; do
+    if ! command -v "${cmd}" &> /dev/null; then
+      echo "ERROR: '${cmd}' is required for remote installation." >&2
+      exit 1
+    fi
+  done
+
+  TMP_DIR="$(mktemp -d)"
+  trap 'rm -rf "${TMP_DIR}"' EXIT
+
+  echo "Downloading Wuthering Waves GRUB2 theme..."
+  curl -fsSL "${REPO_TARBALL_URL}" | tar -xz -C "${TMP_DIR}" --strip-components=1
+
+  if [[ -t 1 && -r /dev/tty ]]; then
+    WUWA_BOOTSTRAPPED=1 bash "${TMP_DIR}/install.sh" "$@" < /dev/tty
+  else
+    WUWA_BOOTSTRAPPED=1 bash "${TMP_DIR}/install.sh" "$@"
+  fi
+  exit $?
+fi
+
 readonly ROOT_UID=0
 readonly Project_Name="GRUB2::THEMES"
 readonly MAX_DELAY=20                               # max delay for user to enter root password

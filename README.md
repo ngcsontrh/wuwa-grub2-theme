@@ -18,6 +18,22 @@ A Wuthering Waves-themed GRUB2 bootloader theme pack with 9 character variants a
 
 ## Quick Start
 
+### One-line Install (no clone required)
+
+- **Interactive mode** (requires `dialog`):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ngcsontrh/wuwa-grub2-theme/main/install.sh | sudo bash
+```
+
+- **Direct CLI mode**:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ngcsontrh/wuwa-grub2-theme/main/install.sh | sudo bash -s -- -t <theme> -s <resolution>
+```
+
+### Manual Clone
+
 1. Clone the repository:
 
 ```sh
