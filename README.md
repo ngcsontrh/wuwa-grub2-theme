@@ -1,75 +1,140 @@
 ![banner](banner.png?raw=true)
 
-## Installation:
+A Wuthering Waves-themed GRUB2 bootloader theme pack with 9 character variants and support for `1080p`, `2k`, and `4k` displays.
 
-Usage:  `sudo ./install.sh [OPTIONS...]`
+## Available Variants
 
+| Option | Values | Default |
+| :--- | :--- | :--- |
+| **Themes** | `changli`, `jinhsi`, `jiyan`, `yinlin`, `encore`, `verina`, `calcharo`, `jianxin`, `shorekeeper` | `changli` |
+| **Resolutions** | `1080p` (`1920x1080`), `2k` (`2560x1440`), `4k` (`3840x2160`) | `1080p` |
+
+## Requirements
+
+- Linux with GRUB2
+- Root privileges (`sudo`)
+- `dialog` *(optional — required only for the interactive menu)*
+- `imagemagick` *(optional — required only when using a custom `background.jpg`)*
+
+## Quick Start
+
+1. Clone the repository:
+
+```sh
+git clone https://github.com/ngcsontrh/wuwa-grub2-theme-new.git
+cd wuwa-grub2-theme-new
 ```
-  -t, --theme     Background theme variant(s) [changli|jinhsi|jiyan|yinlin|encore|verina|calcharo|jianxin|shorekeeper] (default is changli)
-  -s, --screen    Screen display variant(s)   [1080p|2k|4k] (default is 1080p)
-  -r, --remove    Remove/Uninstall theme      [changli|jinhsi|jiyan|yinlin|encore|verina|calcharo|jianxin|shorekeeper] (must add theme name option, default is changli)
-  -b, --boot      install theme into '/boot/grub' or '/boot/grub2'
-  -h, --help      Show this help
-```
 
-_If no options are used, a user interface `dialog` will show up instead_
+2. Run the installer:
+   - **Interactive mode** (requires `dialog`):
 
-### Examples:
- - Install yinlin theme on 2k display device:
+   ```sh
+   sudo ./install.sh
+   ```
+
+   - **Direct CLI mode**:
+
+   ```sh
+   sudo ./install.sh -t <theme> -s <resolution>
+   ```
+
+3. Reboot to see the new GRUB menu.
+
+## CLI Options
+
+Usage: `sudo ./install.sh [OPTIONS...]`
+
+| Flag | Description |
+| :--- | :--- |
+| `-t, --theme <name>` | Select a theme variant (default: `changli`) |
+| `-s, --screen <res>` | Select display resolution: `1080p`, `2k`, or `4k` (default: `1080p`) |
+| `-b, --boot` | Install theme into `/boot/grub/themes` or `/boot/grub2/themes` instead of `/usr/share/grub/themes` |
+| `-r, --remove <name>` | Uninstall the specified theme variant |
+| `-h, --help` | Show help message |
+
+## Usage Examples
+
+- Install the **Yinlin** theme for a `2k` display:
 
 ```sh
 sudo ./install.sh -t yinlin -s 2k
 ```
 
- - Install jinhsi theme into /boot/grub/themes:
+- Install the **Jinhsi** theme into `/boot/grub/themes` (or `/boot/grub2/themes`):
 
 ```sh
 sudo ./install.sh -b -t jinhsi
 ```
 
- - Uninstall yinlin theme:
+- Install the **Shorekeeper** theme at `1080p`:
 
 ```sh
-sudo ./install.sh -r -t yinlin
+sudo ./install.sh -t shorekeeper -s 1080p
 ```
 
-## Issues / tweaks:
+- Uninstall the **Yinlin** theme:
 
-### Correcting display resolution:
+```sh
+sudo ./install.sh -r yinlin
+```
 
- - On the grub screen, press `c` to enter the command line
- - Enter `vbeinfo` or `videoinfo` to check available resolutions
- - Open `/etc/default/grub`, and edit `GRUB_GFXMODE=[height]x[width]x32` to match your resolution
- - Finally, run `grub-mkconfig -o /boot/grub/grub.cfg` to update your grub config
+## Using a Custom Background
 
-### Setting a custom background:
+1. Make sure `imagemagick` (providing `convert`) is installed.
+2. Prepare an image matching your target resolution:
+   - `1920x1080` → `1080p`
+   - `2560x1440` → `2k`
+   - `3840x2160` → `4k`
+3. Place the image in the repository root and name it `background.jpg`.
+4. Run the installer normally:
 
- - Make sure you have `imagemagick` installed, or at least something that provides `convert`
- - Find the resolution of your display, and make sure your background matches the resolution
-   - 1920x1080 >> 1080p
-   - 2560x1440 >> 2k
-   - 3840x2160 >> 4k
- - Place your custom background inside the root of the project, and name it `background.jpg`
- - Run the installer like normal, but with -s `[YOUR_RESOLUTION]` and -t `[THEME]` and -i `[ICON]`
-   - Make sure to replace `[YOUR_RESOLUTION]` with your resolution and `[THEME]` with the theme
+```sh
+sudo ./install.sh -t <theme> -s <resolution>
+```
 
-## Contributing:
- - If you made changes to icons, or added a new one:
-   - Delete the existing icon, if there is one
-   - Run `cd assets; ./render-all.sh`
- - Create a pull request from your branch or fork
- - If any issues occur, report then to the [issue](issues) page
+## Troubleshooting
 
-## Preview:
-![preview](preview.jpg?raw=true)
+### Display Resolution Looks Wrong
 
-## Documents
+1. At the GRUB screen, press `c` to open the command line.
+2. Run `vbeinfo` or `videoinfo` to list supported resolutions.
+3. Edit `/etc/default/grub` and update:
 
-[Grub2 theme reference](https://wiki.rosalab.ru/en/index.php/Grub2_theme_/_reference)
+```sh
+GRUB_GFXMODE=<width>x<height>x32
+```
 
-[Grub2 theme tutorial](https://wiki.rosalab.ru/en/index.php/Grub2_theme_tutorial)
+4. Regenerate your GRUB config (e.g. `sudo grub-mkconfig -o /boot/grub/grub.cfg`, or the path used by your distro such as `/boot/grub2/grub.cfg` on Fedora).
 
-## Credits
+### Restoring Your Previous GRUB Config
+
+The installer automatically backs up `/etc/default/grub` to `/etc/default/grub.bak` before making changes (if a backup does not already exist). To restore it:
+
+```sh
+sudo cp /etc/default/grub.bak /etc/default/grub
+sudo grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+*(On Kali Linux, `/etc/default/grub.d/kali-themes.cfg` is also backed up to `kali-themes.cfg.bak`.)*
+
+## Contributing
+
+- If you modify or add icons, remove the existing rendered icon (if any) and run:
+
+```sh
+cd assets
+./render-all.sh
+```
+
+- Open a pull request from your branch or fork.
+- Report bugs or requests on the [issues](issues) page.
+
+## References
+
+- [Grub2 theme reference](https://wiki.rosalab.ru/en/index.php/Grub2_theme_/_reference)
+- [Grub2 theme tutorial](https://wiki.rosalab.ru/en/index.php/Grub2_theme_tutorial)
+
+## Credits & License
 
 Based on [Wuthering-grub2-themes](https://github.com/vinceliuice/Wuthering-grub2-themes) by [vinceliuice](https://github.com/vinceliuice), licensed under [GPL-3.0](LICENSE).
 Modified and maintained by [ngcsontrh](https://github.com/ngcsontrh).
