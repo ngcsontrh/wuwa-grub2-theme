@@ -1,4 +1,4 @@
-![banner](banner.png?raw=true)
+# Wuthering Waves GRUB2 Theme
 
 A Wuthering Waves-themed GRUB2 bootloader theme pack with 9 character variants and support for `1080p`, `2k`, and `4k` displays.
 
