@@ -68,3 +68,8 @@ sudo ./install.sh -r -t yinlin
 [Grub2 theme reference](https://wiki.rosalab.ru/en/index.php/Grub2_theme_/_reference)
 
 [Grub2 theme tutorial](https://wiki.rosalab.ru/en/index.php/Grub2_theme_tutorial)
+
+## Credits
+
+Based on [Wuthering-grub2-themes](https://github.com/vinceliuice/Wuthering-grub2-themes) by [vinceliuice](https://github.com/vinceliuice), licensed under [GPL-3.0](LICENSE).
+Modified and maintained by [ngcsontrh](https://github.com/ngcsontrh).
