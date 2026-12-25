@@ -48,6 +48,7 @@ ubuntuDDE
 archcraft
 chimera
 brunch
+ultramarine
 
 recovery
 restart

@@ -1090,4 +1090,15 @@
        height="32"
        x="323.54657"
        y="8.2052441"
-       style="fill:none" /></g></svg>
+       style="fill:none" /></g><g
+     id="ultramarine"><rect
+       id="rect_ultramarine"
+       width="32"
+       height="32"
+       x="323.54657"
+       y="48.2052441"
+       style="fill:none" /><path
+       id="path_ultramarine"
+       style="fill:#b59161;fill-opacity:1;fill-rule:evenodd;stroke:none"
+       transform="translate(329.54657,54.2052441) scale(0.089285714)"
+       d="M 112,0 A 112,112 0 1 1 0,112 112,112 0 0 1 112,0 Z M 206.49,147.8 c -16.67,-3.84 -33,-9.53 -44.13,-16 -30.51,-17.8 -41.07,-56.65 -84.1,-42.2 34,39.65 -23,52 -61.64,55.76 a 101,101 0 0 0 189.87,2.44 z" /></g></svg>
